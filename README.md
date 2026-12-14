@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="./assets/banner.svg?v=8" alt="Ian Obwoge Terminal" width="100%" />
+  <img src="./assets/banner-cad.svg" alt="Ian Obwoge Terminal" width="100%" />
 </div>
 
 <br />
