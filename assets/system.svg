@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 390" width="100%" height="390">
+  <defs>
+    <style>
+      .bg { fill: #090b10; stroke: #1f2430; stroke-width: 1.5; }
+      .bar { fill: #11151f; }
+      .title { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 12px; fill: #6e7681; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 12.5px; white-space: pre; }
+      .box { fill: #ff6a00; font-weight: 700; }
+      .lbl { fill: #ff6a00; font-weight: 700; }
+      .val { fill: #c9d1d9; }
+      .dim { fill: #6e7681; }
+      .ok { fill: #27c93f; font-weight: 700; }
+      .cyan { fill: #58a6ff; font-weight: 700; }
+      .pulse { animation: pulseAnim 2.4s ease-in-out infinite; }
+      .row-1 { opacity: 0; animation: reveal 0.45s ease forwards 0.15s; }
+      .row-2 { opacity: 0; animation: reveal 0.45s ease forwards 0.35s; }
+      .row-3 { opacity: 0; animation: reveal 0.45s ease forwards 0.55s; }
+      .row-4 { opacity: 0; animation: reveal 0.45s ease forwards 0.75s; }
+      @keyframes pulseAnim {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.35; }
+      }
+      @keyframes reveal {
+        to { opacity: 1; }
+      }
+    </style>
+  </defs>
+
+  <!-- Outer Retro Terminal Frame -->
+  <rect x="1" y="1" width="858" height="388" rx="10" class="bg"/>
+  <path d="M 1 11 Q 1 1 11 1 L 849 1 Q 859 1 859 11 L 859 30 L 1 30 Z" class="bar"/>
+  <text x="18" y="20" class="mono dim">[0] 0:neofetch*   1:build-matrix   2:stack-tree</text>
+  <text x="842" y="20" text-anchor="end" class="mono ok pulse">● TTY1 ONLINE</text>
+
+  <!-- Left Column: Old-School Linux ASCII + Neofetch -->
+  <g class="row-1">
+    <text x="22" y="56" class="mono cyan">        ,----.        </text>
+    <text x="22" y="72" class="mono cyan">       /  .--.\       </text>
+    <text x="22" y="88" class="mono cyan">      |  |    ||      </text>
+    <text x="22" y="104" class="mono cyan">    .-|  |----'|-.    </text>
+    <text x="22" y="120" class="mono cyan">   /  |  |     |  \   </text>
+    <text x="22" y="136" class="mono cyan">  |   '--'     |   |  </text>
+    <text x="22" y="152" class="mono cyan">   \          /   /   </text>
+    <text x="22" y="168" class="mono cyan">    '--------'---'    </text>
+
+    <text x="22" y="196" class="mono lbl">dreadhead@workstation</text>
+    <text x="22" y="212" class="mono dim">---------------------</text>
+    <text x="22" y="230" class="mono"><tspan class="lbl">OS:</tspan> <tspan class="val">Fedora Linux (Wayland)</tspan></text>
+    <text x="22" y="248" class="mono"><tspan class="lbl">WM:</tspan> <tspan class="val">Hyprland (Lua Config)</tspan></text>
+    <text x="22" y="266" class="mono"><tspan class="lbl">ED:</tspan> <tspan class="val">Neovim / Kitty / zsh</tspan></text>
+    <text x="22" y="284" class="mono"><tspan class="lbl">VM:</tspan> <tspan class="val">QEMU/KVM · Docker</tspan></text>
+    <text x="22" y="302" class="mono"><tspan class="lbl">LOC:</tspan> <tspan class="val">Nairobi, Kenya</tspan></text>
+
+    <!-- Terminal Color Blocks -->
+    <rect x="22" y="324" width="24" height="12" fill="#161b22"/>
+    <rect x="46" y="324" width="24" height="12" fill="#ff5f56"/>
+    <rect x="70" y="324" width="24" height="12" fill="#27c93f"/>
+    <rect x="94" y="324" width="24" height="12" fill="#ff6a00"/>
+    <rect x="118" y="324" width="24" height="12" fill="#58a6ff"/>
+    <rect x="142" y="324" width="24" height="12" fill="#bc8cff"/>
+    <rect x="166" y="324" width="24" height="12" fill="#39c5cf"/>
+    <rect x="190" y="324" width="24" height="12" fill="#c9d1d9"/>
+  </g>
+
+  <!-- Vertical ASCII Divider -->
+  <line x1="256" y1="42" x2="256" y2="372" stroke="#1f2430" stroke-width="1.5" stroke-dasharray="4 4"/>
+
+  <!-- Right Column: ASCII Box-Drawing Modules -->
+  <g class="row-2">
+    <text x="276" y="56" class="mono box">┌─[ WHAT I BUILD &amp; WORK WITH ]─────────────────────────────────────┐</text>
+    <text x="276" y="76" class="mono"><tspan class="box">│</tspan> <tspan class="ok">▸</tspan> <tspan class="lbl">Systems &amp; Full-Stack:</tspan> <tspan class="val">Rust (Axum, SQLx, Tokio), Python (Django/DRF),</tspan> <tspan class="box">│</tspan></text>
+    <text x="276" y="94" class="mono"><tspan class="box">│</tspan>   <tspan class="val">React (Vite, Tailwind), PostgreSQL &amp; SQLite REST architectures.</tspan>   <tspan class="box">│</tspan></text>
+    <text x="276" y="114" class="mono"><tspan class="box">│</tspan> <tspan class="ok">▸</tspan> <tspan class="lbl">AI &amp; Prompt Eng:</tspan> <tspan class="val">Structured prompt systems, local LLM inference</tspan>     <tspan class="box">│</tspan></text>
+    <text x="276" y="132" class="mono"><tspan class="box">│</tspan>   <tspan class="val">(Ollama), OpenAI-compatible proxies, Claude Code &amp; Gemini CLI.</tspan>    <tspan class="box">│</tspan></text>
+    <text x="276" y="152" class="mono"><tspan class="box">│</tspan> <tspan class="ok">▸</tspan> <tspan class="lbl">Quant &amp; Backtesting:</tspan> <tspan class="val">Market data pipelines &amp; strategy modeling in</tspan>   <tspan class="box">│</tspan></text>
+    <text x="276" y="170" class="mono"><tspan class="box">│</tspan>   <tspan class="val">Python and R (quantmod, PerformanceAnalytics) on CME/spot feeds.</tspan>  <tspan class="box">│</tspan></text>
+    <text x="276" y="190" class="mono"><tspan class="box">│</tspan> <tspan class="ok">▸</tspan> <tspan class="lbl">Motion &amp; Sec Labs:</tspan> <tspan class="val">Code-driven 16:9 vector motion graphics,</tspan>          <tspan class="box">│</tspan></text>
+    <text x="276" y="208" class="mono"><tspan class="box">│</tspan>   <tspan class="val">QEMU/KVM virtualized labs, Nmap &amp; Metasploit recon workflows.</tspan>     <tspan class="box">│</tspan></text>
+    <text x="276" y="226" class="mono box">└──────────────────────────────────────────────────────────────────┘</text>
+  </g>
+
+  <g class="row-3">
+    <text x="276" y="254" class="mono box">┌─[ TECHNICAL STACK ]──────────────────────────────────────────────┐</text>
+    <text x="276" y="276" class="mono"><tspan class="box">│</tspan> <tspan class="cyan">LANGS</tspan>  <tspan class="dim">──▶</tspan> <tspan class="val">Rust · Python · C++ · SQL · R · JS/TS · Lua · Bash</tspan>        <tspan class="box">│</tspan></text>
+    <text x="276" y="298" class="mono"><tspan class="box">│</tspan> <tspan class="cyan">FRAME</tspan>  <tspan class="dim">──▶</tspan> <tspan class="val">Axum · Tokio · SQLx · Django · React · Flutter</tspan>            <tspan class="box">│</tspan></text>
+    <text x="276" y="320" class="mono"><tspan class="box">│</tspan> <tspan class="cyan">DATA </tspan>  <tspan class="dim">──▶</tspan> <tspan class="val">PostgreSQL · SQLite · pandas · NumPy · quantmod</tspan>         <tspan class="box">│</tspan></text>
+    <text x="276" y="342" class="mono"><tspan class="box">│</tspan> <tspan class="cyan">INFRA</tspan>  <tspan class="dim">──▶</tspan> <tspan class="val">Fedora / Kali · Docker · QEMU/KVM · Git · Neovim · Ollama</tspan> <tspan class="box">│</tspan></text>
+    <text x="276" y="362" class="mono box">└──────────────────────────────────────────────────────────────────┘</text>
+  </g>
+</svg>
