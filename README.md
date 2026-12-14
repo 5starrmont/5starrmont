@@ -1,5 +1,3 @@
 <div align="center">
-  <img src="./assets/banner.svg" alt="Ian Obwoge Terminal Banner" width="100%" />
-  <br />
-  <img src="./assets/system.svg" alt="System & Engineering Matrix" width="100%" />
+  <img src="./assets/crt.svg?v=2" alt="Ian Obwoge Retro CRT Terminal" width="100%" />
 </div>
