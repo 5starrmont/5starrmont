@@ -1,7 +1,6 @@
-# Ian Omambia Obwoge
-
-**Software Engineer · Systems & Backend**  
-Nairobi, Kenya
+<div align="center">
+  <img src="./assets/banner.svg" alt="Ian Obwoge Terminal Banner" width="100%" />
+</div>
 
 ---
 
