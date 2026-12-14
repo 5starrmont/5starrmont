@@ -1,147 +1,192 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 368" width="100%" height="368">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 420" width="100%" height="420">
   <defs>
     <style>
-      .bg { fill: #07090d; stroke: #1b222c; stroke-width: 1.5; }
-      .bar { fill: #0e1218; }
-      .dot-r { fill: #ff5f56; }
-      .dot-y { fill: #ffbd2e; }
-      .dot-g { fill: #27c93f; }
-      .title { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 12px; fill: #6e7681; }
-      .ascii {
-        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-        font-size: 12.5px;
-        font-weight: 700;
-        fill: #ff6a00;
-        white-space: pre;
-        filter: drop-shadow(0 0 6px rgba(255, 106, 0, 0.35));
-      }
-      .art-primary {
-        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-        font-size: 11px;
-        font-weight: 700;
-        fill: #ff6a00;
-        white-space: pre;
-        animation: floatY 3.6s ease-in-out infinite;
-      }
-      .art-secondary {
-        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-        font-size: 11px;
-        fill: #39ff14;
-        white-space: pre;
-        animation: pulseGlow 2.4s ease-in-out infinite;
-      }
+      .crt-bg { fill: #0d1117; stroke: #30363d; stroke-width: 1.5; }
       .mono {
         font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-        font-size: 12.5px;
         white-space: pre;
       }
-      .prompt { fill: #27c93f; font-weight: 700; }
-      .key { fill: #ff6a00; font-weight: 700; }
-      .val { fill: #d0d7de; }
-      .dim { fill: #484f58; }
-      .tag { fill: #58a6ff; font-weight: 700; }
-      .quant-tag { fill: #39ff14; font-weight: 700; }
-      .cursor {
-        fill: #ff6a00;
-        animation: blink 0.9s step-end infinite;
+      .skull {
+        font-size: 9.5px;
+        font-weight: 700;
+        fill: #38bdf8;
+        filter: drop-shadow(0 0 4px rgba(56, 189, 248, 0.35));
       }
-      .sweep {
-        stroke: #ff6a00;
-        stroke-width: 1.5;
-        stroke-dasharray: 220 640;
-        animation: scan 4s linear infinite;
+      .skull-dim {
+        font-size: 9.5px;
+        fill: #1d4ed8;
       }
-      .wave-bar {
-        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      .title-ascii {
         font-size: 11px;
-        fill: #ff6a00;
-        animation: pulseGlow 2s ease-in-out infinite alternate;
+        font-weight: 700;
+        fill: #58a6ff;
+        filter: drop-shadow(0 0 6px rgba(88, 166, 255, 0.45));
       }
-      .s1 { opacity: 0; animation: slideIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards 0.1s; }
-      .s2 { opacity: 0; animation: slideIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards 0.3s; }
-      .s3 { opacity: 0; animation: slideIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards 0.5s; }
-      .s4 { opacity: 0; animation: slideIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards 0.7s; }
-      .s5 { opacity: 0; animation: slideIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards 0.9s; }
+      .prompt {
+        font-size: 12.5px;
+        font-weight: 700;
+        fill: #38bdf8;
+      }
+      .text-bright {
+        font-size: 12.5px;
+        font-weight: 700;
+        fill: #e6edf3;
+      }
+      .text-mid {
+        font-size: 12px;
+        fill: #8b949e;
+      }
+      .text-dim {
+        font-size: 11.5px;
+        fill: #3b82f6;
+      }
+      .rain-col-1 {
+        font-size: 10px;
+        fill: #172554;
+        animation: driftDown 6s linear infinite;
+      }
+      .beam {
+        fill: rgba(56, 189, 248, 0.045);
+        animation: sweepBeam 5.5s linear infinite;
+      }
+      .cursor {
+        fill: #38bdf8;
+        animation: blink 0.85s step-end infinite;
+      }
+      .flicker {
+        animation: crtFlicker 7s infinite;
+      }
+      .boot-1 { opacity: 0; animation: typeIn 0.35s ease forwards 0.1s; }
+      .boot-2 { opacity: 0; animation: typeIn 0.35s ease forwards 0.35s; }
+      .boot-3 { opacity: 0; animation: typeIn 0.35s ease forwards 0.6s; }
+      .boot-4 { opacity: 0; animation: typeIn 0.35s ease forwards 0.85s; }
+      .boot-5 { opacity: 0; animation: typeIn 0.35s ease forwards 1.1s; }
+
+      @keyframes driftDown {
+        0% { transform: translateY(-30px); opacity: 0.2; }
+        50% { opacity: 0.85; }
+        100% { transform: translateY(30px); opacity: 0.2; }
+      }
+      @keyframes sweepBeam {
+        0% { transform: translateY(-40px); }
+        100% { transform: translateY(440px); }
+      }
       @keyframes blink {
         0%, 100% { opacity: 1; }
         50% { opacity: 0; }
       }
-      @keyframes scan {
-        0% { stroke-dashoffset: 860; }
-        100% { stroke-dashoffset: 0; }
+      @keyframes crtFlicker {
+        0%, 96%, 100% { opacity: 1; }
+        97% { opacity: 0.9; }
+        98% { opacity: 0.97; }
+        99% { opacity: 0.88; }
       }
-      @keyframes floatY {
-        0%, 100% { transform: translateY(0px); }
-        50% { transform: translateY(-4px); }
-      }
-      @keyframes pulseGlow {
-        0%, 100% { opacity: 0.95; }
-        50% { opacity: 0.35; }
-      }
-      @keyframes slideIn {
-        from { opacity: 0; transform: translateX(-8px); }
+      @keyframes typeIn {
+        from { opacity: 0; transform: translateX(-6px); }
         to { opacity: 1; transform: translateX(0); }
       }
     </style>
+
+    <!-- Subtle Blueprint Scanline Mesh -->
+    <pattern id="scanlines" width="880" height="3" patternUnits="userSpaceOnUse">
+      <rect x="0" y="0" width="880" height="1.5" fill="rgba(1, 4, 9, 0.35)"/>
+    </pattern>
+
+    <!-- Matching GitHub Dark / Blueprint Radial Gradient -->
+    <radialGradient id="crtGlow" cx="50%" cy="50%" r="65%">
+      <stop offset="0%" stop-color="#111b2e" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#0d1117" stop-opacity="0.95"/>
+    </radialGradient>
   </defs>
 
-  <!-- Single Unified Terminal Window -->
-  <rect x="1" y="1" width="858" height="366" rx="10" class="bg"/>
-  <path d="M 1 11 Q 1 1 11 1 L 849 1 Q 859 1 859 11 L 859 32 L 1 32 Z" class="bar"/>
-  <circle cx="20" cy="16" r="5" class="dot-r"/>
-  <circle cx="38" cy="16" r="5" class="dot-y"/>
-  <circle cx="56" cy="16" r="5" class="dot-g"/>
-  <text x="430" y="20" text-anchor="middle" class="title">tty0 — autonomous-workspace</text>
-  <text x="838" y="20" text-anchor="end" class="art-secondary">● LIVE</text>
+  <!-- Main Screen Frame -->
+  <rect x="1" y="1" width="878" height="418" rx="10" class="crt-bg"/>
+  <rect x="1" y="1" width="878" height="418" rx="10" fill="url(#crtGlow)"/>
 
-  <!-- Animated Header Scan Beam -->
-  <line x1="1" y1="32" x2="859" y2="32" class="sweep"/>
-
-  <!-- Left: ASCII Name Block -->
-  <g class="s1">
-    <text x="26" y="62" class="ascii">██╗ █████╗ ███╗   ██╗     ██████╗ ██████╗ ██╗    ██╗ ██████╗  ██████╗ ███████╗</text>
-    <text x="26" y="77" class="ascii">██║██╔══██╗████╗  ██║    ██╔═══██╗██╔══██╗██║    ██║██╔═══██╗██╔════╝ ██╔════╝</text>
-    <text x="26" y="92" class="ascii">██║███████║██╔██╗ ██║    ██║   ██║██████╔╝██║ █╗ ██║██║   ██║██║  ███╗█████╗  </text>
-    <text x="26" y="107" class="ascii">██║██╔══██║██║╚██╗██║    ██║   ██║██╔══██╗██║███╗██║██║   ██║██║   ██║██╔══╝  </text>
-    <text x="26" y="122" class="ascii">██║██║  ██║██║ ╚████║    ╚██████╔╝██████╔╝╚███╔███╔╝╚██████╔╝╚██████╔╝███████╗</text>
-    <text x="26" y="137" class="ascii">╚═╝╚═╝  ╚═╝╚═╝  ╚═══╝     ╚═════╝ ╚═════╝  ╚══╝╚══╝  ╚═════╝  ╚═════╝ ╚══════╝</text>
+  <!-- Background Drifting Hex / Matrix Rain -->
+  <g class="mono rain-col-1">
+    <text x="18" y="45">0x7F  10110010  #9A  00101110  @FF  11010011  %4C  01101001  0x1E  10010110  #B2  01011100  0x8D</text>
+    <text x="18" y="115">11001010  0x3A  #E1  10100101  $09  01110010  0xC4  11100010  @7B  00111011  0x5F  10110101  #2D</text>
+    <text x="18" y="185">0x91  01011011  @4E  11011001  0x2B  10001110  #77  01100101  0xA8  11001100  %1F  00101011  0x6C</text>
+    <text x="18" y="255">10101100  #3F  0xD2  01001101  @8A  11110001  0x44  00110110  $6E  10011101  0xE5  01111000  #90</text>
+    <text x="18" y="325">0x0B  11010110  %5A  00100111  0xF3  10111000  @1C  01010101  0x89  11100110  #4B  00111101  0x72</text>
+    <text x="18" y="395">01101110  0x61  @C9  10010011  #2E  01110100  0xB7  11000101  %88  00101101  0x3D  10101010  @F0</text>
   </g>
 
-  <!-- Right Side Animated ASCII Hypercube / Node Topology -->
-  <g class="art-primary">
-    <text x="695" y="64">    +--------+    </text>
-    <text x="695" y="77">   /        /|    </text>
-    <text x="695" y="90">  +--------+ |    </text>
-    <text x="695" y="103">  |  0xFF  | +    </text>
-    <text x="695" y="116">  |  NODE  |/     </text>
-    <text x="695" y="129">  +--------+      </text>
-  </g>
-  <g class="art-secondary">
-    <text x="695" y="146">  [10110 :: 0x4A] </text>
+  <g class="flicker">
+    <!-- Left Column: Dense Shaded ASCII Hacker Skull -->
+    <g class="mono">
+      <text x="24" y="42" class="skull-dim">           ..::--====++++====--::..           </text>
+      <text x="24" y="54" class="skull-dim">        .:-=+*#%@@@@@@@@@@@@@@@@%#*+=-:.        </text>
+      <text x="24" y="66" class="skull">      .-+*#%@@@@@@@@@@@@@@@@@@@@@@@@%#*+-.      </text>
+      <text x="24" y="78" class="skull">     :+%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%+:     </text>
+      <text x="24" y="90" class="skull">    .*@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@*.    </text>
+      <text x="24" y="102" class="skull">   .#@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@#.   </text>
+      <text x="24" y="114" class="skull">   =@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@=   </text>
+      <text x="24" y="126" class="skull">   %@@@@@@%#**++===----------===++**#%@@@@@@%   </text>
+      <text x="24" y="138" class="skull">   @@@@@#+-.                        .-+#@@@@@   </text>
+      <text x="24" y="150" class="skull">   @@@@*:   ..:--==++******++==--:.   :*@@@@   </text>
+      <text x="24" y="162" class="skull">   @@@%:  :+%@@@@@@%#*+==+*#%@@@@@@%+:  :%@@@   </text>
+      <text x="24" y="174" class="skull">   @@@#  .%@@@@@#+-.        .-+#@@@@@%.  #@@@   </text>
+      <text x="24" y="186" class="skull">   @@@#  +@@@@@+.   .::--::.   .+@@@@@+  #@@@   </text>
+      <text x="24" y="198" class="skull">   @@@%  *@@@@%.  :*%@@@@@@%*:  .%@@@@*  %@@@   </text>
+      <text x="24" y="210" class="skull">   @@@@: +@@@@#   #@@@@@@@@@@#   #@@@@+ :@@@@   </text>
+      <text x="24" y="222" class="skull">   @@@@#..#@@@@+. :#@@@@@@@@#: .+@@@@#..#@@@@   </text>
+      <text x="24" y="234" class="skull">   #@@@@@++%@@@@%+-.:+*##*+:. -+%@@@@%++@@@@@#   </text>
+      <text x="24" y="246" class="skull">   :%@@@@@@%%@@@@@@%#*++++*#%@@@@@@%%@@@@@@%:   </text>
+      <text x="24" y="258" class="skull">    .*@@@@@@@@@@@@%#**++++**#%@@@@@@@@@@@@*.    </text>
+      <text x="24" y="270" class="skull">      -*@@@@@@@@@#-..:++++:..-#@@@@@@@@@*-      </text>
+      <text x="24" y="282" class="skull">        :=#%@@@@@+  .*@@@@*.  +@@@@@%#=:        </text>
+      <text x="24" y="294" class="skull">           .=%@@@#  =@@@@@@=  #@@@%=.           </text>
+      <text x="24" y="306" class="skull">            .%@@@%: :#@@@@#: :%@@@%.            </text>
+      <text x="24" y="318" class="skull">             +@@@@#+-:----:-+#@@@@+             </text>
+      <text x="24" y="330" class="skull">             .#@@@@@@@@@@@@@@@@@@#.             </text>
+      <text x="24" y="342" class="skull">              .*@@@%#*++++*#%@@@*.              </text>
+      <text x="24" y="354" class="skull-dim">               .-+#%@%#**#%@%#+-..              </text>
+      <text x="24" y="366" class="skull-dim">                  ..::----::..                  </text>
+      <text x="24" y="388" class="text-dim">        [ SYS.NODE // ROOT_ACCESS_GRANTED ]     </text>
+    </g>
+
+    <!-- Right Column: Stylized ASCII Wordmark + Live Terminal Session -->
+    <g class="mono title-ascii">
+      <text x="322" y="54">██╗ █████╗ ███╗   ██╗     ██████╗ ██████╗ ██╗    ██╗ ██████╗  ██████╗ ███████╗</text>
+      <text x="322" y="67">██║██╔══██╗████╗  ██║    ██╔═══██╗██╔══██╗██║    ██║██╔═══██╗██╔════╝ ██╔════╝</text>
+      <text x="322" y="80">██║███████║██╔██╗ ██║    ██║   ██║██████╔╝██║ █╗ ██║██║   ██║██║  ███╗█████╗  </text>
+      <text x="322" y="93">██║██╔══██║██║╚██╗██║    ██║   ██║██╔══██╗██║███╗██║██║   ██║██║   ██║██╔══╝  </text>
+      <text x="322" y="106">██║██║  ██║██║ ╚████║    ╚██████╔╝██████╔╝╚███╔███╔╝╚██████╔╝╚██████╔╝███████╗</text>
+      <text x="322" y="119">╚═╝╚═╝  ╚═╝╚═╝  ╚═══╝     ╚═════╝ ╚═════╝  ╚══╝╚══╝  ╚═════╝  ╚═════╝ ╚══════╝</text>
+    </g>
+
+    <!-- Terminal Boot Sequence -->
+    <g class="mono boot-1">
+      <text x="322" y="152" class="prompt">root@tty0:~# <tspan class="text-bright">uname -a &amp;&amp; cat /etc/motd</tspan></text>
+      <text x="322" y="172" class="text-mid">Systems &amp; FullStack Engineer // Nairobi, KE</text>
+    </g>
+
+    <g class="mono boot-2">
+      <text x="322" y="206" class="prompt">&gt; CORE_STACK</text>
+      <text x="322" y="224" class="text-bright">  Rust · Python · C++ · React · SQL · Linux</text>
+    </g>
+
+    <g class="mono boot-3">
+      <text x="322" y="256" class="prompt">&gt; LOCAL_AI &amp; AUTONOMOUS_AGENTS</text>
+      <text x="322" y="274" class="text-bright">  Local AI · Local AI Pipelines · Ollama · Inference Routing</text>
+      <text x="322" y="292" class="text-bright">  AI Agents · MCP · Claude Code · Hermes</text>
+    </g>
+
+    <g class="mono boot-4">
+      <text x="322" y="324" class="prompt">&gt; VISUAL_SYNTHESIS &amp; QUANT_LABS</text>
+      <text x="322" y="342" class="text-bright">  Programmatic Motion Graphics · Hyperframes</text>
+      <text x="322" y="360" class="text-mid">  Quantitative Modelling and Trading · Microstructure</text>
+    </g>
+
+    <g class="mono boot-5">
+      <text x="322" y="392" class="prompt">root@tty0:~# <tspan class="text-bright">./daemon --spawn-agents</tspan></text>
+      <rect x="594" y="380" width="8" height="14" class="cursor"/>
+    </g>
   </g>
 
-  <!-- Role Prompt (No Prompt Engineer, No Separator Line) -->
-  <g class="s2">
-    <text x="26" y="168" class="mono"><tspan class="prompt">❯</tspan> <tspan class="val">whoami --role="Systems &amp; FullStack Engineer" --loc="Nairobi, KE"</tspan></text>
-  </g>
-
-  <!-- Core Engineering & AI Stack -->
-  <g class="s3">
-    <text x="26" y="200" class="mono"><tspan class="key">[01]</tspan> <tspan class="tag">SYSTEMS &amp; STACK</tspan>   <tspan class="dim">::</tspan> <tspan class="val">Rust · Python · C++ · React · SQL</tspan></text>
-    <text x="26" y="224" class="mono"><tspan class="key">[02]</tspan> <tspan class="tag">LOCAL AI</tspan>          <tspan class="dim">::</tspan> <tspan class="val">Local AI · Local AI Pipelines · Ollama · Inference Routing</tspan></text>
-    <text x="26" y="248" class="mono"><tspan class="key">[03]</tspan> <tspan class="tag">AI AGENTS &amp; MCP</tspan>   <tspan class="dim">::</tspan> <tspan class="val">AI Agents · MCP · Claude Code · Hermes</tspan></text>
-    <text x="26" y="272" class="mono"><tspan class="key">[04]</tspan> <tspan class="tag">MOTION GRAPHICS</tspan>   <tspan class="dim">::</tspan> <tspan class="val">Programmatic Motion Graphics · Hyperframes</tspan></text>
-  </g>
-
-  <!-- Distinct Quant & Markets Line (Subtle Color & Spacing Separation, No Line) -->
-  <g class="s4">
-    <text x="26" y="306" class="mono"><tspan class="quant-tag">[05]</tspan> <tspan class="quant-tag">QUANT &amp; MARKETS</tspan>   <tspan class="dim">::</tspan> <tspan class="val">Quantitative Modelling and Trading · Backtesting · Microstructure</tspan></text>
-  </g>
-
-  <!-- Bottom Interactive-Style Telemetry & Cursor -->
-  <g class="s5">
-    <text x="26" y="344" class="mono"><tspan class="prompt">❯</tspan> <tspan class="val">./exec --pipeline=active</tspan></text>
-    <rect x="234" y="332" width="8" height="14" class="cursor"/>
-    <text x="836" y="344" text-anchor="end" class="wave-bar">[████████████░░░░] 78% LOAD</text>
-  </g>
+  <!-- Sweeping Scan Beam & Scanlines -->
+  <rect x="0" y="0" width="880" height="36" class="beam"/>
+  <rect x="1" y="1" width="878" height="418" rx="10" fill="url(#scanlines)"/>
 </svg>
