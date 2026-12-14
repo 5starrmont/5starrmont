@@ -72,10 +72,10 @@
 
   <!-- Terminal Output Lines -->
   <text x="28" y="175" class="cmd fade-2">
-    <tspan class="prompt">❯</tspan> whoami --role="Systems &amp; Backend Engineer" --loc="Nairobi, KE"
+    <tspan class="prompt">❯</tspan> whoami --role="Systems &amp; FullStack Engineer" --loc="Nairobi, KE"
   </text>
   <text x="28" y="197" class="cmd fade-3">
-    <tspan class="prompt">❯</tspan> stack --active="Rust · Python · C++ · Linux · MCP · Quant"
+    <tspan class="prompt">❯</tspan> stack --active="Rust · Python · C++ · React · Linux · AI"
   </text>
   <rect x="498" y="185" width="8" height="15" class="cursor"/>
 </svg>
