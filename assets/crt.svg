@@ -1,0 +1,152 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 564" width="100%" height="564">
+  <defs>
+    <style>
+      .desk { fill: #050706; }
+      .mono {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        white-space: pre;
+      }
+      .bezel { font-size: 12px; fill: #6e7366; }
+      .kbd { font-size: 11.5px; fill: #585d52; }
+      .phosphor {
+        font-size: 12.5px;
+        font-weight: 700;
+        fill: #39ff14;
+        filter: drop-shadow(0 0 4px rgba(57, 255, 20, 0.55));
+      }
+      .phosphor-dim {
+        font-size: 12px;
+        fill: #1f8f0d;
+      }
+      .phosphor-bright {
+        font-size: 13px;
+        font-weight: 700;
+        fill: #b8ffaa;
+        filter: drop-shadow(0 0 5px rgba(57, 255, 20, 0.7));
+      }
+      .rain-1 {
+        font-size: 11px;
+        fill: #196b0b;
+        animation: rainDrop 4.5s linear infinite;
+      }
+      .rain-2 {
+        font-size: 11px;
+        fill: #249c10;
+        animation: rainDrop 3.6s linear infinite 1.2s;
+      }
+      .cursor {
+        fill: #39ff14;
+        animation: blink 1s step-end infinite;
+      }
+      .led {
+        fill: #39ff14;
+        animation: ledPulse 2.5s ease-in-out infinite;
+      }
+      .scanline {
+        fill: rgba(0, 0, 0, 0.28);
+      }
+      @keyframes rainDrop {
+        0% { transform: translateY(-20px); opacity: 0.15; }
+        50% { opacity: 0.85; }
+        100% { transform: translateY(25px); opacity: 0.15; }
+      }
+      @keyframes blink {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0; }
+      }
+      @keyframes ledPulse {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.4; }
+      }
+    </style>
+
+    <!-- CRT Scanline Pattern -->
+    <pattern id="crtLines" width="860" height="4" patternUnits="userSpaceOnUse">
+      <rect x="0" y="0" width="860" height="2" class="scanline"/>
+    </pattern>
+  </defs>
+
+  <!-- Dark Desk Background -->
+  <rect x="0" y="0" width="860" height="564" rx="12" class="desk"/>
+
+  <!-- CRT Monitor Outer ASCII Bezel -->
+  <text x="430" y="26" text-anchor="middle" class="mono bezel">.========================================================================================.</text>
+  <text x="430" y="42" text-anchor="middle" class="mono bezel">||  .--------------------------------------------------------------------------------.  ||</text>
+
+  <!-- CRT Screen Inner Phosphor Glass -->
+  <rect x="74" y="46" width="712" height="356" rx="14" fill="#031105" stroke="#1b4d16" stroke-width="1.5"/>
+
+  <!-- Left & Right Matrix ASCII Rain Columns -->
+  <g class="mono rain-1">
+    <text x="88" y="80">0 1 @ #</text>
+    <text x="88" y="102">1 $ % 0</text>
+    <text x="88" y="124"># 0 1 &amp;</text>
+    <text x="88" y="146">1 * 0 1</text>
+    <text x="88" y="168">@ 1 0 $</text>
+    <text x="88" y="190">0 # 1 0</text>
+    <text x="88" y="212">1 0 @ #</text>
+    <text x="88" y="234">% 1 0 1</text>
+    <text x="88" y="256">0 1 $ 0</text>
+    <text x="88" y="278"># 0 1 *</text>
+    <text x="88" y="300">1 0 1 @</text>
+    <text x="88" y="322">0 &amp; 0 1</text>
+    <text x="88" y="344">1 @ # 0</text>
+  </g>
+
+  <g class="mono rain-2">
+    <text x="722" y="80">1 # 0 @</text>
+    <text x="722" y="102">0 1 $ 1</text>
+    <text x="722" y="124">@ 0 # 0</text>
+    <text x="722" y="146">1 % 1 0</text>
+    <text x="722" y="168">0 1 * 1</text>
+    <text x="722" y="190"># 0 1 0</text>
+    <text x="722" y="212">1 @ 0 #</text>
+    <text x="722" y="234">0 1 0 $</text>
+    <text x="722" y="256">* 0 1 0</text>
+    <text x="722" y="278">1 # 0 1</text>
+    <text x="722" y="300">0 1 @ 0</text>
+    <text x="722" y="322">$ 0 1 #</text>
+    <text x="722" y="344">0 # 1 @</text>
+  </g>
+
+  <!-- Center ASCII Header: IAN OBWOGE -->
+  <g class="mono phosphor">
+    <text x="430" y="76" text-anchor="middle">██╗ █████╗ ███╗   ██╗     ██████╗ ██████╗ ██╗    ██╗ ██████╗  ██████╗ ███████╗</text>
+    <text x="430" y="91" text-anchor="middle">██║██╔══██╗████╗  ██║    ██╔═══██╗██╔══██╗██║    ██║██╔═══██╗██╔════╝ ██╔════╝</text>
+    <text x="430" y="106" text-anchor="middle">██║███████║██╔██╗ ██║    ██║   ██║██████╔╝██║ █╗ ██║██║   ██║██║  ███╗█████╗  </text>
+    <text x="430" y="121" text-anchor="middle">██║██╔══██║██║╚██╗██║    ██║   ██║██╔══██╗██║███╗██║██║   ██║██║   ██║██╔══╝  </text>
+    <text x="430" y="136" text-anchor="middle">██║██║  ██║██║ ╚████║    ╚██████╔╝██████╔╝╚███╔███╔╝╚██████╔╝╚██████╔╝███████╗</text>
+    <text x="430" y="151" text-anchor="middle">╚═╝╚═╝  ╚═╝╚═╝  ╚═══╝     ╚═════╝ ╚═════╝  ╚══╝╚══╝  ╚═════╝  ╚═════╝ ╚══════╝</text>
+  </g>
+
+  <!-- Clean, Uncrowded Terminal Output -->
+  <text x="165" y="180" class="mono phosphor-dim">------------------------------------------------------------------------</text>
+  <text x="165" y="202" class="mono phosphor-bright">&gt; ROLE   :: Systems &amp; Full-Stack Engineer · Prompt Engineer</text>
+  <text x="165" y="226" class="mono phosphor">&gt; BUILD  :: <tspan class="phosphor-bright">Rust · Python · C++ · React · SQL</tspan></text>
+  <text x="165" y="250" class="mono phosphor">&gt; AI     :: <tspan class="phosphor-bright">Local AI · Local AI Pipelines · Ollama · Inference Routing</tspan></text>
+  <text x="165" y="274" class="mono phosphor">&gt; AGENTS :: <tspan class="phosphor-bright">AI Agents · Claude Code · Hermes · Gemini CLI</tspan></text>
+  <text x="165" y="298" class="mono phosphor">&gt; QUANT  :: <tspan class="phosphor-bright">Quantitative Modeling · Backtesting (Python / R)</tspan></text>
+  <text x="165" y="322" class="mono phosphor">&gt; MOTION :: <tspan class="phosphor-bright">Programmatic Motion Graphics · Hyperframes</tspan></text>
+  <text x="165" y="346" class="mono phosphor-dim">------------------------------------------------------------------------</text>
+  <text x="165" y="370" class="mono phosphor-bright">guest@tty0:~$ <tspan class="phosphor">./run --mode=autonomous</tspan></text>
+  <rect x="442" y="358" width="8" height="14" class="cursor"/>
+
+  <!-- CRT Scanline Overlay on Glass -->
+  <rect x="74" y="46" width="712" height="356" rx="14" fill="url(#crtLines)"/>
+
+  <!-- CRT Lower Bezel & Power LED -->
+  <text x="430" y="418" text-anchor="middle" class="mono bezel">||  '--------------------------------------------------------------------------------'  ||</text>
+  <text x="430" y="434" text-anchor="middle" class="mono bezel">'=========================================[ CRT-86 ]====================================='</text>
+  <circle cx="742" cy="430" r="4" class="led"/>
+  <text x="430" y="450" text-anchor="middle" class="mono bezel">                                     \__________________/                                     </text>
+
+  <!-- Retro ASCII Mechanical Keyboard -->
+  <g class="mono kbd">
+    <text x="430" y="470" text-anchor="middle">   .-----------------------------------------------------------------------------------.   </text>
+    <text x="430" y="486" text-anchor="middle">  / [ESC] [F1][F2][F3][F4] [F5][F6][F7][F8] [F9][F10][F11][F12]   [PRTSC][SCRLK][PAUSE]  \  </text>
+    <text x="430" y="502" text-anchor="middle"> /  [~][1][2][3][4][5][6][7][8][9][0][-][=][BKSP]   [INS][HOME][PGUP]   [NUM][/][*][-]    \ </text>
+    <text x="430" y="518" text-anchor="middle">|   [TAB][Q][W][E][R][T][Y][U][I][O][P][[][]] [\]   [DEL][END ][PGDN]   [ 7 ][ 8 ][ 9 ][+]  |</text>
+    <text x="430" y="534" text-anchor="middle">|   [CAPS][A][S][D][F][G][H][J][K][L][;]['][ENTER]         [^]         [ 4 ][ 5 ][ 6 ][ ]  |</text>
+    <text x="430" y="550" text-anchor="middle"> '---------------------------------------------------------------------------------------' </text>
+  </g>
+</svg>
