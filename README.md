@@ -1,3 +1,3 @@
 <div align="center">
-  <img src="./assets/crt.svg?v=2" alt="Ian Obwoge Retro CRT Terminal" width="100%" />
+  <img src="./assets/banner.svg?v=4" alt="Ian Obwoge Terminal" width="100%" />
 </div>
